@@ -19,10 +19,12 @@
 #include <fcppt/text.hpp>
 #include <fcppt/variant/apply.hpp>
 #include <fcppt/config/external_begin.hpp>
-#include <boost/format.hpp> // NOLINT(misc-include-cleaner)
-#include <boost/format/format_fwd.hpp>
+#include <format>
 #include <iterator>
+#include <iomanip>
+#include <iostream>
 #include <ostream>
+#include <sstream>
 #include <string>
 #include <fcppt/config/external_end.hpp>
 
@@ -39,12 +41,12 @@ public:
 
   void operator()(sge::parse::json::object const &_object) const
   {
-    this->stream_.get() << (boost::format("%s{\n") % this->make_tabs()).str();
+    this->stream_.get() << std::format("{}{{\n", this->make_tabs());
 
     for (auto it(_object.members.begin()); it != _object.members.end(); ++it)
     {
       this->stream_.get()
-          << (boost::format("%s\"%s\" :\n") % this->make_more_tabs() % it->first).str();
+          << std::format("{}\"{}\" :\n", this->make_more_tabs(), it->first);
 
       fcppt::variant::apply(output_visitor(this->stream_.get(), tabs_ + 2), it->second.get().get());
 
@@ -61,7 +63,7 @@ public:
 
   void operator()(sge::parse::json::array const &_array) const
   {
-    this->stream_.get() << (boost::format("%s[\n") % this->make_tabs()).str();
+    this->stream_.get() << std::format("{}[\n", this->make_tabs());
 
     for (auto it(_array.elements.begin()); it != _array.elements.end(); ++it)
     {
@@ -107,7 +109,9 @@ public:
 
   void operator()(sge::parse::json::float_type const _float) const
   {
-    this->stream_.get() << this->make_tabs() << (boost::format("%1$.2f") % _float).str();
+    std::ostringstream output{};
+    output << std::fixed << std::setprecision(2) << _float;
+    this->stream_.get() << this->make_tabs() << output.str();
   }
 
 private:
