@@ -14,8 +14,6 @@ add_sge_base_library(
   parse
   ADDITIONAL_DEPS
   ${fcppt_core_TARGET}
-  fcppt_boost_interface
   ${FCPPT_UTILS_FILESYSTEM_LIBRARIES}
   TRANSITIVE_ADDITIONAL_DEPS
-  fcppt_core_interface
-  fcppt_boost_interface)
+  fcppt_core_interface)
