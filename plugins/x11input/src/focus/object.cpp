@@ -41,7 +41,6 @@
 #include <awl/event/connection.hpp> // NOLINT(misc-include-cleaner)
 #include <awl/event/container.hpp>
 #include <fcppt/enable_shared_from_this_impl.hpp>
-#include <fcppt/identity.hpp>
 #include <fcppt/make_unique_ptr.hpp>
 #include <fcppt/reference_impl.hpp>
 #include <fcppt/reference_to_base.hpp>
@@ -59,6 +58,7 @@
 #include <fcppt/config/external_begin.hpp>
 #include <X11/extensions/XI2.h>
 #include <X11/extensions/XInput2.h>
+#include <functional>
 #include <fcppt/config/external_end.hpp>
 
 sge::x11input::focus::object::object(
@@ -142,7 +142,7 @@ awl::event::container sge::x11input::focus::object::on_key_press(XIDeviceEvent c
                 fcppt::make_unique_ptr<sge::input::focus::event::text>(
                     sge::input::focus::shared_ptr{this->fcppt_shared_from_this()},
                     fcppt::algorithm::map<sge::input::focus::string>(
-                        lookup.char_codes(), fcppt::identity{}))));
+                        lookup.char_codes(), std::identity{}))));
       });
 }
 
