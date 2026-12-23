@@ -8,14 +8,16 @@
 #include <sge/opengl/disable_client_state.hpp>
 #include <sge/renderer/exception.hpp>
 #include <sge/renderer/opengl/glinclude.hpp>
-#include <fcppt/format.hpp>
 #include <fcppt/text.hpp>
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 void sge::opengl::disable_client_state(GLenum const _what)
 {
   sge::opengl::call(::glDisableClientState, _what);
 
   SGE_OPENGL_CHECK_STATE(
-      (fcppt::format(FCPPT_TEXT("glDisableClientState %1% failed")) % _what).str(),
+      std::format(FCPPT_TEXT("glDisableClientState {} failed"), _what),
       sge::renderer::exception)
 }

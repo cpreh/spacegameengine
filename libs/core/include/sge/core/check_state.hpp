@@ -6,23 +6,28 @@
 #ifndef SGE_CORE_CHECK_STATE_HPP_INCLUDED
 #define SGE_CORE_CHECK_STATE_HPP_INCLUDED
 
-#include <fcppt/format.hpp> // IWYU pragma: keep
 #include <fcppt/string.hpp> // IWYU pragma: keep
 #include <fcppt/text.hpp>
 #include <fcppt/preprocessor/file.hpp>
 #include <fcppt/preprocessor/stringize.hpp>
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 #define SGE_CORE_CHECK_STATE( \
     exception, message, error_type, function, success_code, error_code_function) \
   { \
-    error_type const sge_return_value_(function); \
+    error_type const sge_return_value_{function}; \
 \
     if (sge_return_value_ != success_code) \
-      throw exception( \
-          (fcppt::format(FCPPT_TEXT("Function failed in %1%:%2% (errorcode: %3%): %4%")) % \
-           FCPPT_PP_FILE % FCPPT_PP_STRINGIZE(__LINE__) % error_code_function(sge_return_value_) % \
-           (message)) \
-              .str()); \
+    { \
+      throw exception{std::format( \
+          FCPPT_TEXT("Function failed in {}:{} (errorcode: {}): {}"), \
+          FCPPT_PP_FILE, \
+          FCPPT_PP_STRINGIZE(__LINE__), \
+          error_code_function(sge_return_value_), \
+          (message))}; \
+    } \
   }
 
 #endif

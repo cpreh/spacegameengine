@@ -9,16 +9,21 @@
 #include <sge/image/box.hpp> // IWYU pragma: keep
 #include <sge/image/exception.hpp>
 #include <sge/image/view/sub_out_of_range.hpp>
-#include <fcppt/format.hpp>
+#include <fcppt/output_to_fcppt_string.hpp>
 #include <fcppt/text.hpp>
 #include <fcppt/math/box/output.hpp> // IWYU pragma: keep
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 template <typename Tag>
 sge::image::view::sub_out_of_range<Tag>::sub_out_of_range(box const &_outer, box const &_inner)
-    : sge::image::exception(
-          (fcppt::format(FCPPT_TEXT("sub_out_of_range: %1% not in %2%!")) % _inner % _outer).str()),
-      outer_(_outer),
-      inner_(_inner)
+    : sge::image::exception{std::format(
+          FCPPT_TEXT("sub_out_of_range: {} not in {}!"),
+          fcppt::output_to_fcppt_string(_inner),
+          fcppt::output_to_fcppt_string(_outer))},
+      outer_{_outer},
+      inner_{_inner}
 {
 }
 

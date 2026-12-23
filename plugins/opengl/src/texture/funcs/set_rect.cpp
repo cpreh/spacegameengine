@@ -21,13 +21,16 @@
 #include <sge/renderer/lock_rect.hpp>
 #include <sge/renderer/opengl/glinclude.hpp>
 #include <sge/renderer/texture/mipmap/level.hpp>
-#include <fcppt/format.hpp>
 #include <fcppt/make_ref.hpp>
+#include <fcppt/output_to_fcppt_string.hpp>
 #include <fcppt/text.hpp>
 #include <fcppt/cast/size.hpp>
 #include <fcppt/cast/to_signed.hpp>
-#include <fcppt/math/box/output.hpp> // NOLINT(misc-include-cleaner)
-#include <fcppt/math/dim/output.hpp> // NOLINT(misc-include-cleaner)
+#include <fcppt/math/box/output.hpp> // IWYU pragma: keep
+#include <fcppt/math/dim/output.hpp> // IWYU pragma: keep
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 void sge::opengl::texture::funcs::set_rect(
     sge::opengl::texture::binding const &,
@@ -52,11 +55,10 @@ void sge::opengl::texture::funcs::set_rect(
 
   if (!sge::opengl::range_check(_dim, _lock_rect))
   {
-    throw sge::renderer::exception{
-        (fcppt::format(
-             FCPPT_TEXT("rect for setting a texture is out of range (rect=%1%, dim=%2%)!")) %
-         _lock_rect % _dim)
-            .str()};
+    throw sge::renderer::exception{std::format(
+        FCPPT_TEXT("rect for setting a texture is out of range (rect={}, dim={})!"),
+        fcppt::output_to_fcppt_string(_lock_rect),
+        fcppt::output_to_fcppt_string(_dim))};
   }
 
   sge::renderer::lock_rect::dim const lock_size(_lock_rect.size());
@@ -73,8 +75,9 @@ void sge::opengl::texture::funcs::set_rect(
       _src);
 
   SGE_OPENGL_CHECK_STATE(
-      (fcppt::format(FCPPT_TEXT("glTexSubImage2D with rect (rect=%1%, dim=%2%) failed")) %
-       _lock_rect % _dim)
-          .str(),
+      std::format(
+          FCPPT_TEXT("glTexSubImage2D with rect (rect={}, dim={}) failed"),
+          fcppt::output_to_fcppt_string(_lock_rect),
+          fcppt::output_to_fcppt_string(_dim)),
       sge::renderer::exception)
 }

@@ -13,15 +13,17 @@
 #include <sge/opengl/texture/funcs/set_active_level.hpp>
 #include <sge/renderer/exception.hpp>
 #include <sge/renderer/texture/stage.hpp>
-#include <fcppt/format.hpp>
 #include <fcppt/make_ref.hpp>
-#include <fcppt/strong_typedef_output.hpp> // NOLINT(misc-include-cleaner)
+#include <fcppt/strong_typedef_output.hpp> // IWYU pragma: keep
 #include <fcppt/text.hpp>
 #include <fcppt/log/error.hpp>
 #include <fcppt/log/object_fwd.hpp>
 #include <fcppt/log/out.hpp>
 #include <fcppt/log/warning.hpp>
 #include <fcppt/optional/maybe.hpp>
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 void sge::opengl::texture::funcs::set_active_level(
     fcppt::log::object &_log,
@@ -62,7 +64,7 @@ void sge::opengl::texture::funcs::set_active_level(
             _config.active_texture(), sge::opengl::texture::convert::level(_stage));
 
         SGE_OPENGL_CHECK_STATE(
-            (fcppt::format(FCPPT_TEXT("glActiveTexture failed for stage %1%")) % _stage).str(),
+            std::format(FCPPT_TEXT("glActiveTexture failed for stage {}"), _stage.get()),
             sge::renderer::exception)
       });
 }

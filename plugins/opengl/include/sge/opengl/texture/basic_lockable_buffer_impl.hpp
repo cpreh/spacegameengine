@@ -33,7 +33,7 @@
 #include <sge/renderer/lock_flags/read.hpp>
 #include <sge/renderer/lock_flags/write.hpp>
 #include <fcppt/const.hpp>
-#include <fcppt/format.hpp>
+#include <fcppt/output_to_fcppt_string.hpp>
 #include <fcppt/reference_impl.hpp> // IWYU pragma: keep
 #include <fcppt/text.hpp>
 #include <fcppt/unique_ptr_impl.hpp>
@@ -54,6 +54,9 @@
 #include <fcppt/preprocessor/ignore_dangling_reference.hpp>
 #include <fcppt/preprocessor/pop_warning.hpp>
 #include <fcppt/preprocessor/push_warning.hpp>
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 FCPPT_PP_PUSH_WARNING
 FCPPT_PP_DISABLE_VC_WARNING(4355)
@@ -171,10 +174,10 @@ void sge::opengl::texture::basic_lockable_buffer<Types>::lock_me(
 {
   if (!sge::opengl::range_check(this->size(), _lock_area))
   {
-    throw sge::renderer::exception(
-        (fcppt::format(FCPPT_TEXT("ogl: lock (%1%) out of range! dim is %2%!")) % _lock_area %
-         this->size())
-            .str());
+    throw sge::renderer::exception{std::format(
+        FCPPT_TEXT("ogl: lock ({}) out of range! dim is {}!"),
+        fcppt::output_to_fcppt_string(_lock_area),
+        fcppt::output_to_fcppt_string(this->size()))};
   }
 
   FCPPT_PP_PUSH_WARNING

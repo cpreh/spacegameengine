@@ -17,12 +17,15 @@
 #include <sge/renderer/opengl/glinclude.hpp>
 #include <sge/renderer/texture/creation_failed.hpp>
 #include <sge/renderer/texture/mipmap/level.hpp>
-#include <fcppt/format.hpp>
+#include <fcppt/output_to_fcppt_string.hpp>
 #include <fcppt/text.hpp>
 #include <fcppt/cast/size.hpp>
 #include <fcppt/cast/to_signed.hpp>
 #include <fcppt/cast/to_void_ptr.hpp>
-#include <fcppt/math/dim/output.hpp> // NOLINT(misc-include-cleaner)
+#include <fcppt/math/dim/output.hpp> // IWYU pragma: keep
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 void sge::opengl::texture::funcs::set_3d(
     sge::opengl::texture::binding const &,
@@ -49,6 +52,6 @@ void sge::opengl::texture::funcs::set_3d(
       fcppt::cast::to_void_ptr(_src));
 
   SGE_OPENGL_CHECK_STATE(
-      (fcppt::format(FCPPT_TEXT("Creation of texture with size %1% failed!")) % _dim).str(),
+      std::format(FCPPT_TEXT("Creation of texture with size {} failed!"), fcppt::output_to_fcppt_string(_dim)),
       sge::renderer::texture::creation_failed)
 }

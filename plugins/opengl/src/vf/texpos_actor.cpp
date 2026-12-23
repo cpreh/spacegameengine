@@ -21,13 +21,14 @@
 #include <sge/renderer/opengl/glinclude.hpp>
 #include <sge/renderer/vf/dynamic/texpos.hpp>
 #include <sge/renderer/vf/dynamic/vector.hpp>
-#include <fcppt/format.hpp>
-#include <fcppt/strong_typedef_output.hpp> // NOLINT(misc-include-cleaner)
 #include <fcppt/text.hpp>
 #include <fcppt/cast/size.hpp>
 #include <fcppt/cast/to_signed.hpp>
 #include <fcppt/log/object_reference.hpp>
 #include <fcppt/optional/maybe.hpp>
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 sge::opengl::vf::texpos_actor::texpos_actor(
     fcppt::log::object_reference const _log,
@@ -57,10 +58,9 @@ sge::opengl::vf::texpos_actor::texpos_actor(
       {
         if (index_.get() >= _config.max_level().get())
         {
-          throw sge::renderer::exception{
-              (fcppt::format(FCPPT_TEXT("opengl texture coordinates exceeded: Allowed are %1%.")) %
-               _config.max_level())
-                  .str()};
+          throw sge::renderer::exception{std::format(
+              FCPPT_TEXT("opengl texture coordinates exceeded: Allowed are {:d}."),
+              _config.max_level().get())};
         }
       });
 }

@@ -8,13 +8,15 @@
 #include <sge/opengl/enable.hpp>
 #include <sge/renderer/exception.hpp>
 #include <sge/renderer/opengl/glinclude.hpp>
-#include <fcppt/format.hpp>
 #include <fcppt/text.hpp>
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 void sge::opengl::enable(GLenum const _what)
 {
   sge::opengl::call(::glEnable, _what);
 
   SGE_OPENGL_CHECK_STATE(
-      (fcppt::format(FCPPT_TEXT("glEnable %1% failed")) % _what).str(), sge::renderer::exception)
+      std::format(FCPPT_TEXT("glEnable {} failed"), _what), sge::renderer::exception)
 }

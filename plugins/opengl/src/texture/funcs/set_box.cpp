@@ -22,14 +22,17 @@
 #include <sge/renderer/lock_box.hpp>
 #include <sge/renderer/opengl/glinclude.hpp>
 #include <sge/renderer/texture/mipmap/level.hpp>
-#include <fcppt/format.hpp>
 #include <fcppt/make_ref.hpp>
+#include <fcppt/output_to_fcppt_string.hpp>
 #include <fcppt/text.hpp>
 #include <fcppt/cast/size.hpp>
 #include <fcppt/cast/to_signed.hpp>
 #include <fcppt/cast/to_void_ptr.hpp>
-#include <fcppt/math/box/output.hpp> // NOLINT(misc-include-cleaner)
-#include <fcppt/math/dim/output.hpp> // NOLINT(misc-include-cleaner)
+#include <fcppt/math/box/output.hpp> // IWYU pragma: keep
+#include <fcppt/math/dim/output.hpp> // IWYU pragma: keep
+#include <fcppt/config/external_begin.hpp>
+#include <format>
+#include <fcppt/config/external_end.hpp>
 
 void sge::opengl::texture::funcs::set_box(
     sge::opengl::texture::binding const &,
@@ -54,11 +57,10 @@ void sge::opengl::texture::funcs::set_box(
 
   if (!sge::opengl::range_check(_dim, _lock_box))
   {
-    throw sge::renderer::exception{
-        (fcppt::format(
-             FCPPT_TEXT("box for setting a texture is out of range (box=%1%, dim=%2%)!")) %
-         _lock_box % _dim)
-            .str()};
+    throw sge::renderer::exception{std::format(
+        FCPPT_TEXT("box for setting a texture is out of range (box={}, dim={})!"),
+        fcppt::output_to_fcppt_string(_lock_box),
+        fcppt::output_to_fcppt_string(_dim))};
   }
 
   sge::renderer::lock_box::dim const lock_size(_lock_box.size());
@@ -78,8 +80,9 @@ void sge::opengl::texture::funcs::set_box(
       fcppt::cast::to_void_ptr(_src));
 
   SGE_OPENGL_CHECK_STATE(
-      (fcppt::format(FCPPT_TEXT("glTexSubImage3D with (box=%1%, dim=%2%) failed")) % _lock_box %
-       _dim)
-          .str(),
+      std::format(
+          FCPPT_TEXT("glTexSubImage3D with (box={}, dim={}) failed"),
+          fcppt::output_to_fcppt_string(_lock_box),
+          fcppt::output_to_fcppt_string(_dim)),
       sge::renderer::exception)
 }
