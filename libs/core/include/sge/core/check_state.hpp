@@ -11,7 +11,7 @@
 #include <fcppt/preprocessor/file.hpp>
 #include <fcppt/preprocessor/stringize.hpp>
 #include <fcppt/config/external_begin.hpp>
-#include <format>
+#include <format> // IWYU pragma: keep
 #include <fcppt/config/external_end.hpp>
 
 #define SGE_CORE_CHECK_STATE( \
